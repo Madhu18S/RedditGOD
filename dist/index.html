@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOOMSDAY CONTRAPTION 3D — Rapier Physics Edition</title>
+  <script type="module" crossorigin src="/assets/index-CVupA5nO.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-y2ptzz0w.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top Reddit-Style Header Bar -->
+    <header id="top-bar">
+      <div class="brand">
+        <span class="snoo-badge">r/GameOfTheDay</span>
+        <h1>DOOMSDAY CONTRAPTION <span class="tag-3d">3D PHYSICS</span></h1>
+      </div>
+
+      <div class="stage-pills">
+        <button class="stage-pill active" id="pill-1" data-stage="maze">1. Lab Maze</button>
+        <button class="stage-pill" id="pill-2" data-stage="machine">2. Machine Arena</button>
+        <button class="stage-pill" id="pill-3" data-stage="apocalypse">3. Day-4 Apocalypse</button>
+      </div>
+
+      <div class="top-controls">
+        <div class="doomsday-badge" id="doomsday-clock" title="4-Day Survival Calendar">
+          📅 <strong id="cycle-day-text">Day 1 / 4 • Cycle #1</strong>
+        </div>
+        <button id="btn-blackbox" class="btn-ghost" title="Open The Black Box Archive">📦 Black Box</button>
+        <button id="btn-seed-toggle" class="btn-ghost" title="Switch Daily Seed / Practice Seed">
+          🎲 <span id="seed-label">Daily Seed</span>
+        </button>
+        <button id="btn-mute" class="btn-ghost" title="Toggle Sound">🔊</button>
+        <button id="btn-help" class="btn-ghost" title="How to Play">❓</button>
+      </div>
+    </header>
+
+    <!-- 4-Day Survival Calendar & Forecast Banner -->
+    <div id="forecast-banner">
+      <span id="forecast-icon">🧟</span>
+      <span id="forecast-text"><strong>DAY 4 FORECAST:</strong> Zombie Invasion incoming — Scavenge Volt-9, Flexium &amp; mechanical traps!</span>
+      <button id="btn-fast-forward" class="btn-mini">⚡ Jump to Day 4 Apocalypse</button>
+    </div>
+
+    <!-- Left HUD: Stats, Capacity-Limited Inventory -->
+    <aside id="left-hud" class="hud-panel">
+      <div id="level-header">
+        <span class="level-eyebrow" id="level-eyebrow">LEVEL 1 • EXPLORATION</span>
+        <h2 id="level-title">Physics Lab Facility</h2>
+        <p id="level-desc">Solve puzzles, unlock labs, and manage your 8-slot inventory before extracting.</p>
+      </div>
+
+      <div id="stats-box"></div>
+
+      <div id="inventory-section">
+        <div class="section-head">
+          <span>⚙️ Mechanical Parts</span>
+          <span id="parts-count-badge">0 / 8</span>
+        </div>
+        <div id="parts-palette" class="palette-grid"></div>
+
+        <div class="section-head" style="margin-top: 10px;">
+          <span>🧪 Chemicals &amp; Mixtures</span>
+          <span id="vials-count-badge">0 items</span>
+        </div>
+        <div id="vials-palette" class="palette-grid"></div>
+      </div>
+    </aside>
+
+    <!-- Right HUD: Inspector, Alchemy, Leaderboard / Apocalypse Controls -->
+    <aside id="right-hud" class="hud-panel">
+      <div id="right-panel-content"></div>
+    </aside>
+
+    <!-- Bottom Action / Control Hint Bar -->
+    <footer id="bottom-bar">
+      <div id="control-hints">Move: WASD / Arrows or Click floor • Drag to orbit camera • Scroll to zoom</div>
+      <div id="primary-actions"></div>
+    </footer>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="hidden">
+      <div id="modal-card">
+        <button id="modal-close" class="btn-close">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container"></div>
+  </div>
+
+</body>
+</html>
